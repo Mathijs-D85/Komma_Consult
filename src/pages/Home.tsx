@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Target, Shield, Clock, Settings, Linkedin } from 'lucide-react'
+import { ArrowRight, Target, ShieldCheck, Clock, Settings } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button-variants'
 import Testimonials from '@/components/Testimonials'
-import FounderPhoto from '@/components/FounderPhoto'
 import FaqSection from '@/components/FaqSection'
-import { KennisbankChat, KennisbankExample } from '@/components/KennisbankChat'
 import Seo from '@/seo/Seo'
 import { cn } from '@/lib/utils'
 import { homeFaqs, toFaqJsonLd } from '@/content/faqs'
@@ -14,25 +12,25 @@ const diensten = [
   {
     icon: Target,
     title: 'Strategisch inhuuradvies',
-    description: 'Van versnippering naar overzicht, keuzes en regie.',
+    description: 'Bepaal wat je zelf organiseert en wat je uitbesteedt aan een inhuurpartner.',
     href: '/diensten#strategisch-inhuuradvies',
   },
   {
-    icon: Shield,
+    icon: ShieldCheck,
     title: 'Compliant inhuren',
-    description: 'Grip op risico\'s, rollen en wet- en regelgeving.',
+    description: 'Breng risico’s bij de inzet van zzp’ers en uitzendkrachten in kaart en pak ze aan.',
     href: '/diensten#compliant-inhuren',
   },
   {
     icon: Clock,
-    title: 'Interim ondersteuning',
-    description: 'Tijdelijke regie voor vraagstukken die niet kunnen wachten.',
+    title: 'Interimondersteuning',
+    description: 'Haal tijdelijk een ervaren adviseur in huis om een inhuurproject te leiden.',
     href: '/diensten#interim-ondersteuning',
   },
   {
     icon: Settings,
     title: 'Implementatie',
-    description: 'Begeleiding bij keuze, inrichting en invoering van MSP, broker of VMS.',
+    description: 'Kies een inhuurpartner of systeem en begeleid je teams bij de overstap.',
     href: '/diensten#implementatie',
   },
 ]
@@ -53,187 +51,73 @@ export default function Home() {
         jsonLd={toFaqJsonLd(homeFaqs)}
       />
 
-      {/* 1. Hero: één claim, de kennischat als ingang */}
-      <div className="relative overflow-hidden bg-[#fdf2f8]">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-komma-fuchsia/10 transform skew-x-12 translate-x-16 pointer-events-none" />
-        <div className="absolute -bottom-24 -left-10 w-[28rem] h-[28rem] rounded-full bg-komma-fuchsia/20 blur-3xl pointer-events-none" />
-        <div className="absolute top-24 right-1/4 w-72 h-72 rounded-full bg-komma-navy/5 blur-3xl pointer-events-none" />
-
-        <section className="relative pt-16 lg:pt-24">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-komma-fuchsia font-semibold text-sm tracking-wide uppercase">
-              Strategisch inhuuradvies
+      <section className="bg-[#faf7fa]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 lg:py-14 grid md:grid-cols-[1.2fr_1fr] items-center gap-8 lg:gap-16">
+          <div>
+            <p className="flex items-center gap-3 text-komma-navy font-semibold text-sm tracking-widest uppercase">
+              <span className="w-9 h-0.5 bg-komma-fuchsia" />
+              Advies en uitvoering
             </p>
-            <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-komma-navy tracking-tight">
-              Ontdek wat er schuilt achter
-              <br />
-              <span className="text-komma-fuchsia">de komma</span>
+            <h1 className="mt-5 font-display text-[clamp(2.6rem,10vw,4rem)] md:text-[5.6vw] xl:text-[4.75rem] leading-[1.02] font-bold text-komma-navy tracking-tight">
+              Grip op je <span className="block text-komma-fuchsia">externe inhuur</span>
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
-              Komma Consult helpt organisaties aan grip, regie en bestuurbaarheid in
-              externe inhuur. Wil je weten hoe wij over jouw vraagstuk denken? Vraag het
-              onze kennisbank, of{' '}
-              <Link
-                to="/contact"
-                className="font-semibold text-komma-navy underline decoration-komma-fuchsia decoration-2 underline-offset-4 hover:text-komma-fuchsia transition-colors"
-              >
-                plan direct een gesprek
-              </Link>
-              .
+            <p className="mt-6 text-lg lg:text-xl text-gray-700 leading-relaxed max-w-xl">
+              Komma Consult helpt organisaties om externe inhuur inzichtelijk en beheersbaar
+              te maken. Met onafhankelijk advies en praktische ondersteuning bij vraagstukken
+              over kosten, processen, verantwoordelijkheden en wet- en regelgeving.
             </p>
-          </div>
-        </section>
-
-        {/* De kennisbank: één echt voorbeeld, daarna zelf vragen */}
-        <section id="kennisassistent" className="relative pt-12 pb-20 lg:pb-24">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-komma-navy tracking-tight">
-                Vraag het onze kennisbank
-              </h2>
-              <p className="mt-3 text-gray-600 leading-relaxed">
-                Geen chatbot van de plank. Deze assistent antwoordt uit de kennisbank die
-                Komma Consult zelf bijhoudt over Wtta, Wet DBA, MSP, broker en VMS:
-                dezelfde notities waar onze adviezen op rusten.
-              </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link to="/contact" className={cn(buttonVariants(), 'bg-komma-fuchsia-dark hover:bg-komma-navy')}>
+                Plan een gesprek <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+              </Link>
+              <a href="#diensten" className="font-semibold text-komma-navy underline underline-offset-4 hover:text-komma-fuchsia-dark">
+                Bekijk de diensten
+              </a>
             </div>
-
-            <KennisbankExample className="mt-8" />
-
-            <KennisbankChat
-              className="mt-6"
-              placeholder="Stel je eigen vraag over inhuur, compliance of MSP/VMS..."
-            />
           </div>
-        </section>
-      </div>
+          <Link to="/over#mathijs" className="group relative block aspect-[1.5] md:aspect-auto md:h-[380px] lg:h-[430px] overflow-hidden rounded-2xl rounded-tr-[6rem] lg:rounded-tr-[9rem]">
+            <img
+              src="/mathijs-duisdecker-portret.webp"
+              alt=""
+              width={1200}
+              height={995}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-[55%_20%]"
+            />
+            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-komma-navy-dark/95 to-transparent pt-16 p-5 lg:p-8 text-white">
+              <span>
+                <span className="block font-display font-semibold text-xl">Mathijs Duisdecker</span>
+                <span className="text-sm">Oprichter en inhuuradviseur</span>
+              </span>
+              <ArrowRight className="mb-2 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
+      </section>
 
-      {/* 2. Bewijs: twee stille quotes, direct onder de hero */}
+      <section id="diensten" className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-komma-navy tracking-tight">
+          Waar kunnen we je bij helpen?
+        </h2>
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          {diensten.map((dienst) => (
+            <Link key={dienst.href} to={dienst.href}
+              className="group border-t border-komma-navy/20 pt-5 hover:border-komma-fuchsia transition-colors">
+              <div className="flex justify-between items-center">
+                <dienst.icon className="h-7 w-7 text-komma-fuchsia" aria-hidden="true" />
+                <ArrowRight className="h-5 w-5 text-komma-navy transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </div>
+              <h3 className="font-display mt-4 text-xl font-semibold text-komma-navy group-hover:text-komma-fuchsia-dark">
+                {dienst.title}
+              </h3>
+              <p className="mt-2 text-gray-600 leading-relaxed">{dienst.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <Testimonials />
 
-      {/* 3. Diensten */}
-      <section className="py-16 lg:py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
-            <p className="text-komma-fuchsia font-semibold text-sm tracking-wide uppercase">
-              Dienstverlening
-            </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-komma-navy tracking-tight">
-              Van inzicht naar regie
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">
-              Externe inhuur raakt HR, inkoop, finance, legal en de business.
-              Komma Consult brengt daar overzicht, structuur en bestuurbaarheid in.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {diensten.map((dienst, index) => (
-              <Link
-                key={dienst.title}
-                to={dienst.href}
-                className="group relative bg-white rounded-2xl p-7 border border-gray-100 hover:border-komma-fuchsia/40 hover:shadow-sm transition-all"
-              >
-                <span className="text-komma-fuchsia font-semibold text-sm">
-                  0{index + 1}
-                </span>
-
-                <div className="mt-4 w-11 h-11 rounded-xl bg-komma-navy flex items-center justify-center mb-5 group-hover:bg-komma-fuchsia transition-colors">
-                  <dienst.icon className="h-5 w-5 text-white" aria-hidden="true" />
-                </div>
-
-                <h3 className="font-display text-xl font-bold text-komma-navy mb-2">
-                  {dienst.title}
-                </h3>
-
-                <p className="text-gray-600 leading-relaxed text-sm mb-5">
-                  {dienst.description}
-                </p>
-
-                <span className="inline-flex items-center text-sm text-komma-navy font-semibold group-hover:text-komma-fuchsia transition-colors">
-                  Meer informatie
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Mathijs: het gezicht en de kennis achter Komma Consult */}
-      <section className="py-16 lg:py-24 bg-komma-navy text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-5">
-              <div className="relative max-w-md mx-auto lg:mx-0">
-                <div className="absolute -inset-3 rounded-3xl bg-komma-fuchsia/30 blur-2xl" aria-hidden="true" />
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                  <FounderPhoto
-                    alt="Mathijs Duisdecker, oprichter van Komma Consult"
-                    className="w-full h-full object-cover"
-                    width={800}
-                    height={1000}
-                    sizes="(min-width: 1024px) 36vw, 90vw"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <p className="text-komma-fuchsia-light font-semibold text-sm tracking-wide uppercase">
-                Wie er achter de komma zit
-              </p>
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight">
-                Mathijs Duisdecker
-              </h2>
-              <p className="mt-2 text-white/70 font-medium">
-                Oprichter Komma Consult, adviseur externe inhuur
-              </p>
-
-              <div className="mt-6 space-y-4 text-lg text-white/85 leading-relaxed max-w-2xl">
-                <p>
-                  Externe inhuur zit op het snijvlak van HR, inkoop, finance, legal en
-                  de business. Juist daar ontstaan versnipperde verantwoordelijkheid en
-                  gebrek aan sturing. Mathijs helpt organisaties die complexiteit terug te
-                  brengen tot overzicht en regie.
-                </p>
-                <p>
-                  Hij bouwde mee aan MSP- en vendormanagementprogramma&apos;s bij onder meer
-                  Driessen Groep en Hays, en bouwt de kennisbank van Komma Consult over
-                  Wtta, Wet DBA, MSP, broker en VMS. Geen adviseur op afstand: dicht op
-                  de inhoud en dicht op de praktijk.
-                </p>
-              </div>
-
-              <blockquote className="mt-8 border-l-2 border-komma-fuchsia pl-5 font-display text-xl font-medium text-white">
-                &quot;Externe inhuur wordt pas echt bestuurbaar als inhoud, uitvoering en
-                eigenaarschap weer met elkaar verbonden zijn.&quot;
-              </blockquote>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/over#mathijs"
-                  className={cn(buttonVariants(), 'bg-white text-komma-navy hover:bg-komma-fuchsia hover:text-white')}
-                >
-                  Meer over Mathijs
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href="https://www.linkedin.com/in/mduisdecker"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-white/80 hover:text-white transition-colors"
-                >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
-                  LinkedIn
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Kennis: drie artikelen die de expertise laten zien */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
@@ -284,14 +168,13 @@ export default function Home() {
         className="bg-gray-50 py-16 lg:py-20"
       />
 
-      {/* 6. Afsluitende uitnodiging */}
       <section className="py-16 lg:py-24 bg-[#fdf2f8]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-komma-fuchsia font-semibold text-sm tracking-wide uppercase">
             Laten we kennismaken
           </p>
           <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold text-komma-navy tracking-tight">
-            Klaar voor de volgende stap?
+            Bespreek je inhuurvraag met Mathijs
           </h2>
           <p className="mt-5 text-lg text-gray-600">
             Plan een vrijblijvend gesprek en verken waar jouw organisatie meer

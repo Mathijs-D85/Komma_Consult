@@ -86,7 +86,7 @@ export default function Privacy() {
                 <li>Het afhandelen van jouw betaling (indien van toepassing)</li>
                 <li>Je te kunnen bellen of e-mailen indien dit nodig is voor onze dienstverlening</li>
                 <li>Je te informeren over wijzigingen van onze diensten</li>
-                <li>Om je vraag te beantwoorden via onze AI-kennisassistent op de homepage</li>
+                <li>Om je vraag te beantwoorden via onze AI-kennisassistent bij kennisartikelen</li>
                 <li>Om de kwaliteit van onze adviezen en dienstverlening te verbeteren</li>
                 <li>Om onze website te analyseren en verbeteren</li>
               </ul>
